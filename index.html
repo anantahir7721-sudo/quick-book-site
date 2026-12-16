@@ -598,9 +598,23 @@ footer .about{color:rgba(255,255,255,.6);font-size:13.5px;line-height:1.75;margi
 .mbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:72;gap:8px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));
   background:rgba(255,255,255,.82);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
   border-top:1px solid rgba(11,18,32,.08);box-shadow:0 -12px 30px -20px rgba(11,18,32,.5)}
-.mbar .btn{flex:1;padding:13px 10px;font-size:14px;border-radius:14px}
+.mbar .btn{flex:1;padding:13px 6px;font-size:13px;border-radius:14px;white-space:nowrap}
+
+/* ---------- tracking ---------- */
+.trackbox{display:grid;gap:8px;padding:12px 14px;border-radius:14px;margin-top:4px;
+  background:rgba(18,165,148,.1);border:1px solid rgba(18,165,148,.28)}
+.trackrow{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:#0A5F55}
+.trackrow b{font-family:var(--display);font-weight:700;color:#064A43;word-break:break-all;text-align:right}
+.trackbtn{width:100%;font-size:13px;padding:11px}
+.tracknote{font-size:11px;color:#0A5F55;text-align:center;min-height:0;margin:0}
 
 /* ---------- public status check ---------- */
+.stabs{display:inline-flex;gap:4px;margin-top:18px;padding:4px;border-radius:999px;max-width:100%;
+  background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9);
+  box-shadow:inset 0 1px 0 #fff,0 12px 26px -24px rgba(11,18,32,.6)}
+.stab{border:0;background:transparent;color:var(--ink2);font-family:inherit;font-size:13px;font-weight:600;
+  padding:9px 16px;border-radius:999px;cursor:pointer;transition:.3s var(--spring);white-space:nowrap}
+.stab.on{background:var(--ink);color:#fff;box-shadow:0 10px 20px -14px rgba(11,18,32,.9)}
 .statussec{padding-top:34px}
 .scheck{display:grid;gap:9px;margin-top:20px}
 .scheck input{width:100%;font-family:inherit;font-size:14.5px;padding:14px 15px;border-radius:15px;
@@ -1315,6 +1329,7 @@ footer .about{color:rgba(255,255,255,.6);font-size:13.5px;line-height:1.75;margi
                 <div><span>પિનકોડ</span><b id="ovpin">—</b></div>
                 <div class="ovtotal"><span>કુલ રકમ</span><b id="ovtotal">—</b></div>
               </div>
+              <div id="ovtrack" hidden></div>
               <div class="ovactions">
                 <a class="btn btn-wa" id="ovwa" href="#">WhatsApp પર પૂછો</a>
                 <button class="btn btn-out" id="ovcheck" type="button">સ્ટેટસ ચેક કરો</button>
@@ -1351,8 +1366,12 @@ footer .about{color:rgba(255,255,255,.6);font-size:13.5px;line-height:1.75;margi
         <h2>તમારો ઓર્ડર ક્યાં પહોંચ્યો?</h2>
         <p>Order ID અથવા મોબાઈલ નંબર નાખો — ક્યારેય પણ, વારંવાર ચેક કરી શકો.</p>
       </div>
+      <div class="stabs rv" role="tablist" aria-label="સ્ટેટસ ચેક કરવાની રીત">
+        <button class="stab on" type="button" role="tab" data-smode="id" aria-selected="true">Order ID</button>
+        <button class="stab" type="button" role="tab" data-smode="mobile" aria-selected="false">મોબાઈલ નંબર</button>
+      </div>
       <div class="scheck rv">
-        <input id="sq" type="text" inputmode="text" autocomplete="off" placeholder="Order ID (webord_…) અથવા 10 આંકડાનો મોબાઈલ નંબર">
+        <input id="sq" type="text" inputmode="text" autocomplete="off" placeholder="Order ID લખો (webord_…)">
         <button class="btn btn-dark" id="sbtn" type="button">સ્ટેટસ જુઓ</button>
       </div>
       <div class="sresult" id="sresult" hidden></div>
@@ -1660,14 +1679,15 @@ footer .about{color:rgba(255,255,255,.6);font-size:13.5px;line-height:1.75;margi
     </div>
     <div class="fbottom">
       <span>© 2026 Quick Book Series · કિરણ અહીર · કચ્છ, ગુજરાત</span>
-      <span>v19.0 · 16-12-2026</span>
+      <span>v21.0 · 16-12-2026</span>
     </div>
   </div>
 </footer>
 
 <div class="mbar" id="mbar">
-  <a class="btn btn-dark" href="#order">ઓર્ડર કરો</a>
-  <a class="btn btn-out" href="#app">એપ ડાઉનલોડ</a>
+  <a class="btn btn-dark" href="#order">ઓર્ડર</a>
+  <a class="btn btn-out" href="#status">સ્ટેટસ</a>
+  <a class="btn btn-out" href="#app">એપ</a>
 </div>
 
 <a class="fab" href="#order" aria-label="ઓર્ડર કરો">
@@ -2213,9 +2233,12 @@ footer .about{color:rgba(255,255,255,.6);font-size:13.5px;line-height:1.75;margi
       var fl=j.fields||{};
       var custom=fl.customStatus&&fl.customStatus.stringValue?fl.customStatus.stringValue.trim():"";
       var st=(fl.status&&fl.status.stringValue)||"pending";
-      var map={pending:["wait","બાકી"],completed:["done","પૂર્ણ"],cancelled:["cancel","રદ"],query:["query","પ્રશ્ન"]};
+      var map={pending:["wait","બાકી"],completed:["done","પૂર્ણ"],shipped:["done","શિપ થઈ ગયું"],cancelled:["cancel","રદ"],query:["query","પ્રશ્ન"]};
       var m=custom?["query",custom]:(map[st]||["wait","બાકી"]);
       b.className="ovbadge "+m[0]; b.textContent=m[1];
+      var tb=document.getElementById("ovtrack");
+      var html=trackBox(fl);
+      if(html){ tb.hidden=false; tb.innerHTML=html; } else { tb.hidden=true; tb.innerHTML=""; }
       note.textContent="છેલ્લે ચેક કર્યું: "+new Date().toLocaleTimeString("en-IN");
     }).catch(function(){
       note.textContent="સ્ટેટસ મળ્યો નહીં — WhatsApp પર પૂછો.";
@@ -2512,7 +2535,7 @@ footer .about{color:rgba(255,255,255,.6);font-size:13.5px;line-height:1.75;margi
     var custom=f.customStatus&&f.customStatus.stringValue?f.customStatus.stringValue.trim():"";
     if(custom) return {cls:"query",text:custom};
     var st=(f.status&&f.status.stringValue)||"pending";
-    var map={pending:["wait","બાકી"],completed:["done","પૂર્ણ"],cancelled:["cancel","રદ"],query:["query","પ્રશ્ન"]};
+    var map={pending:["wait","બાકી"],completed:["done","પૂર્ણ"],shipped:["done","શિપ થઈ ગયું"],cancelled:["cancel","રદ"],query:["query","પ્રશ્ન"]};
     var m=map[st]||["wait",st];
     return {cls:m[0],text:m[1]};
   }
@@ -2527,6 +2550,18 @@ footer .about{color:rgba(255,255,255,.6);font-size:13.5px;line-height:1.75;margi
     var gq=num(f,"gujaratiVyakaranQty"); if(gq>0) rows.push("ગુજરાતી વ્યાકરણ × "+gq);
     return rows.map(function(t){return '<div class="ovrow"><span>'+t+'</span></div>';}).join("");
   }
+  function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function trackBox(f){
+    var tn=str(f,"trackingNumber");
+    if(!tn) return "";
+    var cn=str(f,"courierName"), tu=str(f,"trackingUrl");
+    return '<div class="trackbox">'+
+      (cn?'<div class="trackrow"><span>કુરિયર</span><b>'+esc(cn)+'</b></div>':'')+
+      '<div class="trackrow"><span>ટ્રેકિંગ નંબર</span><b>'+esc(tn)+'</b></div>'+
+      '<button class="btn btn-dark trackbtn" type="button" data-track="'+esc(tn)+'" data-url="'+esc(tu)+'">ટ્રેક કરો</button>'+
+      '<p class="tracknote"></p>'+
+    '</div>';
+  }
   function cardFor(id,f,created){
     var lb=stLabel(f);
     var when=created?new Date(created).toLocaleString("en-IN",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"";
@@ -2537,6 +2572,7 @@ footer .about{color:rgba(255,255,255,.6);font-size:13.5px;line-height:1.75;margi
       '<span class="ovbadge '+lb.cls+'">'+lb.text+'</span></div>'+
       '<div class="ovitems">'+(itemsHtml(f)||'<div class="ovrow"><span>—</span></div>')+'</div>'+
       '<div class="srowline"><span>કુલ રકમ</span><b>₹'+total+'</b></div>'+
+      trackBox(f)+
       '<a class="btn btn-wa" href="https://wa.me/'+WA+'?text='+encodeURIComponent(msg)+'" rel="noopener">WhatsApp પર પૂછો</a>'+
     '</div>';
   }
@@ -2579,6 +2615,38 @@ footer .about{color:rgba(255,255,255,.6);font-size:13.5px;line-height:1.75;margi
     }
     sMsg("સાચો Order ID (webord_…) અથવા 10 આંકડાનો મોબાઈલ નંબર નાખો.",true);
   }
+  var sMode="id";
+  document.querySelectorAll(".stab").forEach(function(t){
+    t.addEventListener("click",function(){
+      sMode=t.getAttribute("data-smode");
+      document.querySelectorAll(".stab").forEach(function(x){
+        var on=x===t; x.classList.toggle("on",on); x.setAttribute("aria-selected",on?"true":"false");
+      });
+      if(sMode==="mobile"){
+        sq.setAttribute("inputmode","numeric"); sq.setAttribute("maxlength","10");
+        sq.placeholder="10 આંકડાનો મોબાઈલ નંબર લખો";
+      } else {
+        sq.setAttribute("inputmode","text"); sq.removeAttribute("maxlength");
+        sq.placeholder="Order ID લખો (webord_…)";
+      }
+      sq.value=""; sq.focus(); sres.hidden=true;
+    });
+  });
+  document.addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest("[data-track]"):null;
+    if(!b) return;
+    e.preventDefault();
+    var num=b.getAttribute("data-track"), url=b.getAttribute("data-url");
+    var note=b.parentNode.querySelector(".tracknote");
+    var go=function(){
+      if(note) note.textContent="ટ્રેકિંગ નંબર કોપી થઈ ગયો ✓ — હવે કુરિયરની સાઇટ પર પેસ્ટ કરો";
+      if(url){ var w=window.open(url,"_blank"); if(!w){ try{ location.href=url; }catch(err){} } }
+      else if(note) note.textContent="ટ્રેકિંગ નંબર કોપી થઈ ગયો ✓";
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(num).then(go,go);
+    } else { go(); }
+  });
   sbtn.addEventListener("click",lookupStatus);
   sq.addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); lookupStatus(); } });
 

@@ -138,6 +138,12 @@ body.menu{overflow:hidden}
 .hgrid{position:relative;z-index:1;display:grid;gap:32px}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;background:rgba(255,255,255,.62);backdrop-filter:var(--blur-sm);-webkit-backdrop-filter:var(--blur-sm);border:1px solid rgba(255,255,255,.85);border-radius:100px;padding:7px 15px 7px 11px;font-size:12.5px;font-weight:600;letter-spacing:.2px;
   box-shadow:inset 0 1px 0 #fff,0 12px 24px -20px rgba(11,18,32,.6)}
+.eyebrow.hot{text-decoration:none;color:#3F2F00;background:linear-gradient(100deg,#FFE9A8,#FFD166);border-color:rgba(245,179,1,.65);
+  box-shadow:0 0 0 3px rgba(245,179,1,.18),0 14px 26px -18px rgba(245,179,1,.9);font-weight:800;font-size:13px;animation:hotpulse 2.6s ease-in-out infinite}
+.eyebrow.hot b{font-weight:800}
+.eyebrow.hot .pulse{background:#8A6A00}
+.eyebrow.hot .pulse:after{border-color:#8A6A00}
+@keyframes hotpulse{0%,100%{box-shadow:0 0 0 3px rgba(245,179,1,.18),0 14px 26px -18px rgba(245,179,1,.9)}50%{box-shadow:0 0 0 7px rgba(245,179,1,.10),0 16px 30px -18px rgba(245,179,1,1)}}
 .eyebrow .pulse{width:7px;height:7px;border-radius:50%;background:var(--teal);position:relative;flex:none}
 .eyebrow .pulse:after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--teal);opacity:.5;animation:ping 2.4s ease-out infinite}
 @keyframes ping{0%{transform:scale(.6);opacity:.7}80%,100%{transform:scale(1.9);opacity:0}}
@@ -158,6 +164,31 @@ h1 em{font-style:normal;white-space:nowrap;background-image:linear-gradient(90de
 .hstat b{display:block;font-family:var(--display);font-size:23px;line-height:1.1;letter-spacing:-.02em;font-weight:700}
 .hstat b i{font-style:normal;font-size:15px;color:var(--muted);font-weight:600}
 .hstat span{display:block;font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.4;font-weight:500}
+
+/* ---------- paper generator banner ---------- */
+.pgen.hi{margin-top:14px;margin-bottom:16px;position:relative;
+  background:linear-gradient(100deg,#FFF3C4,#FFD166 60%,#FFC53D);
+  border:1.5px solid rgba(200,140,0,.55);
+  box-shadow:0 0 0 4px rgba(245,179,1,.16),0 22px 40px -26px rgba(180,120,0,.85);
+  animation:pgenGlow 2.8s ease-in-out infinite}
+@keyframes pgenGlow{0%,100%{box-shadow:0 0 0 4px rgba(245,179,1,.16),0 22px 40px -26px rgba(180,120,0,.85)}50%{box-shadow:0 0 0 9px rgba(245,179,1,.10),0 24px 46px -26px rgba(180,120,0,1)}}
+.pgen.hi .pgentxt b{font-size:15px;color:#3F2F00}
+.pgen.hi .pgentxt i{color:#6B5500;font-size:11px}
+.pgen.hi .pgenic{background:rgba(255,255,255,.75);box-shadow:inset 0 1px 0 #fff}
+.pgen.hi .pgencta{background:#3F2F00;color:#FFE9A8;padding:8px 12px;border-radius:10px;font-size:11.5px}
+.pgenbadge{position:absolute;top:-9px;left:14px;background:#0A5F55;color:#fff;font-size:9.5px;font-weight:800;
+  letter-spacing:.6px;padding:3px 8px;border-radius:999px;box-shadow:0 6px 14px -8px rgba(10,95,85,.9)}
+.pgen{display:flex;align-items:center;gap:11px;margin-top:14px;padding:12px 14px;border-radius:18px;text-decoration:none;
+  background:linear-gradient(100deg,rgba(255,255,255,.85),rgba(232,246,243,.9));
+  border:1px solid rgba(18,165,148,.35);box-shadow:inset 0 1px 0 #fff,0 20px 38px -32px rgba(11,18,32,.7);
+  transition:transform .35s var(--spring),box-shadow .35s}
+.pgen:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff,0 26px 44px -32px rgba(11,18,32,.8)}
+.pgenic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:17px;flex:none;
+  background:linear-gradient(180deg,#D9F5EF,#B7E9DF);box-shadow:inset 0 1px 0 #fff}
+.pgentxt{min-width:0}
+.pgentxt b{display:block;font-size:13.5px;color:var(--ink);line-height:1.3}
+.pgentxt i{display:block;font-style:normal;font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+.pgencta{margin-left:auto;font-size:11.5px;font-weight:800;color:#0A5F55;white-space:nowrap;flex:none}
 
 /* ---------- hero dual (app vs books) ---------- */
 .hero2{position:relative;z-index:1}
@@ -978,6 +1009,8 @@ footer .about{color:rgba(255,255,255,.6);font-size:13.5px;line-height:1.75;margi
 }
 
 </style>
+<link rel="prefetch" href="paper.html" as="document">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 <body>
 <div class="mesh" aria-hidden="true"><i class="m1"></i><i class="m2"></i><i class="m3"></i><i class="m4"></i></div>
@@ -999,6 +1032,7 @@ footer .about{color:rgba(255,255,255,.6);font-size:13.5px;line-height:1.75;margi
       <a href="#results">પરિણામ</a>
       <a href="#app">એપ</a>
       <a href="#order">ઓર્ડર</a>
+      <a href="paper.html">પેપર બનાવો</a>
       <a href="#status">સ્ટેટસ</a>
       <a href="#faq">સવાલ</a>
     </nav>
@@ -1020,14 +1054,20 @@ footer .about{color:rgba(255,255,255,.6);font-size:13.5px;line-height:1.75;margi
   <section class="hero">
     <div class="bg"><span class="grid"></span><span class="glow g1"></span><span class="glow g2"></span></div>
     <div class="wrap hero2">
-      <span class="eyebrow"><i class="pulse"></i> બોર્ડ બ્લુપ્રિન્ટ 2027 મુજબ તૈયાર</span>
+      <a class="eyebrow hot" href="paper.html"><i class="pulse"></i> એકમ કસોટી (દ્વિતીય સત્ર) — પેપર બનાવો <b>→</b></a>
+      <a class="pgen hi" href="paper.html">
+        <span class="pgenbadge">નવું</span>
+        <span class="pgenic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#7A4E00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
+        <span class="pgentxt"><b>એકમ કસોટી પેપર બનાવો</b><i>ધોરણ · વિષય પસંદ કરો → પ્રશ્નો પસંદ કરો → PDF ડાઉનલોડ</i></span>
+        <span class="pgencta">ખોલો →</span>
+      </a>
+
       <h1>
         <span class="line"><span>બોર્ડ પરીક્ષાની</span></span>
         <span class="line"><span>તૈયારી, હવે <em>ટૂ-ધ-પોઈન્ટ</em></span></span>
         <span class="line"><span>અને સચોટ.</span></span>
       </h1>
       <p class="lead">ધોરણ 10 ગુજરાતી માધ્યમ — <b>એપ</b> અને <b>પુસ્તકો</b>, બંને એક જ જગ્યાએ.</p>
-
       <div class="dual">
         <div class="pane pane-app rv">
           <div class="panehead">
@@ -1679,7 +1719,7 @@ footer .about{color:rgba(255,255,255,.6);font-size:13.5px;line-height:1.75;margi
     </div>
     <div class="fbottom">
       <span>© 2026 Quick Book Series · કિરણ અહીર · કચ્છ, ગુજરાત</span>
-      <span>v21.0 · 16-12-2026</span>
+      <span>v24.0 · 17-12-2026</span>
     </div>
   </div>
 </footer>
@@ -2577,6 +2617,8 @@ footer .about{color:rgba(255,255,255,.6);font-size:13.5px;line-height:1.75;margi
     '</div>';
   }
   function sMsg(t,bad){ sres.hidden=false; sres.innerHTML='<p class="smsg'+(bad?" bad":"")+'">'+t+'</p>'; }
+  function sHelp(){ return '<p class="smsg bad">સ્ટેટસ જોવા Firestore Rules માં <b>allow get</b> અને <b>allow list</b> ખુલ્લા હોવા જોઈએ. Rules તપાસો, પછી ફરી પ્રયત્ન કરો. '+
+    '<a href="https://wa.me/'+WA+'?text='+encodeURIComponent("નમસ્તે કિરણ સર, વેબસાઇટ પર ઓર્ડર સ્ટેટસ નથી દેખાતો.")+'" rel="noopener" style="color:#0A5F55;font-weight:700">WhatsApp પર પૂછો</a></p>'; }
   function lookupStatus(){
     var q=(sq.value||"").trim();
     if(!q){ sMsg("Order ID અથવા 10 આંકડાનો મોબાઈલ નંબર નાખો.",true); return; }
@@ -2584,11 +2626,14 @@ footer .about{color:rgba(255,255,255,.6);font-size:13.5px;line-height:1.75;margi
     if(/^webord_/i.test(q)){
       sMsg("શોધી રહ્યા છીએ…");
       fetch(base+"/documents/customer_book_orders/"+encodeURIComponent(q)+"?key="+FB.apiKey)
-        .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function(r){ if(r.status===403) throw new Error("rules"); if(!r.ok) throw new Error("http"+r.status); return r.json(); })
         .then(function(j){
           sres.innerHTML=cardFor(q,j.fields||{},j.createTime);
         })
-        .catch(function(){ sMsg("આ Order ID મળ્યો નહીં. બરાબર લખ્યો છે એ ચેક કરો.",true); });
+        .catch(function(e){
+          if(String(e.message)==="rules"){ sMsg("Order જોવાની પરવાનગી નથી.",true); sres.innerHTML+=sHelp(); }
+          else { sMsg("આ Order ID મળ્યો નહીં. બરાબર લખ્યો છે એ ચેક કરો.",true); }
+        });
       return;
     }
     if(/^\d{10}$/.test(q)){
@@ -2599,7 +2644,7 @@ footer .about{color:rgba(255,255,255,.6);font-size:13.5px;line-height:1.75;margi
         limit:10
       }};
       fetch(base+"/documents:runQuery?key="+FB.apiKey,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
-        .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function(r){ if(r.status===403) throw new Error("rules"); if(!r.ok) throw new Error("http"+r.status); return r.json(); })
         .then(function(arr){
           var docs=(arr||[]).filter(function(x){return x.document;}).map(function(x){
             var d=x.document;
@@ -2610,7 +2655,10 @@ footer .about{color:rgba(255,255,255,.6);font-size:13.5px;line-height:1.75;margi
           docs.sort(function(a,b){ return new Date(b.created||0)-new Date(a.created||0); });
           sres.innerHTML=docs.slice(0,5).map(function(d){ return cardFor(d.id,d.f,d.created); }).join("");
         })
-        .catch(function(){ sMsg("સ્ટેટસ મળ્યો નહીં — થોડી વાર પછી ફરી પ્રયત્ન કરો.",true); });
+        .catch(function(e){
+          if(String(e.message)==="rules"){ sMsg("મોબાઈલ નંબરથી શોધવાની પરવાનગી નથી.",true); sres.innerHTML+=sHelp(); }
+          else { sMsg("સ્ટેટસ મળ્યો નહીં — થોડી વાર પછી ફરી પ્રયત્ન કરો.",true); }
+        });
       return;
     }
     sMsg("સાચો Order ID (webord_…) અથવા 10 આંકડાનો મોબાઈલ નંબર નાખો.",true);
